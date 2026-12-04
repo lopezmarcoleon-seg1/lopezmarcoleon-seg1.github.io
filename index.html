@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Marco López · ML Seguros</title>
+<title>ML Seguros · Marco López</title>
 <meta name="description" content="Marco López, Productor Asesor de Seguros (Mat. SSN 95.503). Autogestión de pólizas, siniestros y pagos.">
 <meta name="theme-color" content="#1E1B4B">
 <meta property="og:type" content="website">
@@ -47,9 +47,11 @@
   footer { margin-top: 18px !important; }
   .logo { width: 68px; height: 68px; margin: 0 auto 12px; }
   .logo svg { width: 100%; height: 100%; }
-  h1 { font-size: 24px; font-weight: 700; color: var(--navy-dark); letter-spacing: -0.02em; }
-  .brand-sub { font-size: 13px; font-weight: 800; color: var(--blue-bright); letter-spacing: 0.12em; margin-top: 2px; }
-  .role { font-size: 11px; letter-spacing: 0.05em; color: var(--text-muted); margin-top: 8px; font-weight: 600; text-transform: uppercase; }
+  h1 { font-size: 28px; font-weight: 800; color: var(--navy-dark); letter-spacing: 0.08em; line-height: 1.1; }
+  .who { font-size: 11.5px; color: var(--text-muted); margin-top: 8px; font-weight: 500; line-height: 1.5; }
+  .who strong { color: var(--navy-dark); font-weight: 700; display: block; }
+  .who .sep { display: none; }
+  .who .nw { white-space: nowrap; }
 
   /* CONTACTO */
   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 22px; }
@@ -154,8 +156,10 @@
     .wrap { max-width: 1080px; padding: 40px 32px 96px; }
     header { display: flex; align-items: center; justify-content: center; gap: 18px; text-align: left; margin-bottom: 28px; }
     .logo { margin: 0; width: 64px; height: 64px; }
-    h1 { font-size: 28px; }
-    .role { margin-top: 4px; }
+    h1 { font-size: 32px; }
+    .who { margin-top: 4px; font-size: 12.5px; }
+    .who strong { display: inline; }
+    .who .sep { display: inline; }
     .carousel { aspect-ratio: 21 / 8; border-radius: 18px; }
     .slide.text { justify-content: flex-end; }
     .slide.text { padding: 40px 80px 48px; }
@@ -193,9 +197,10 @@
         <path d="M27.5 64.2C34.8 73.5 46.9 79 60 79C71.8 79 81.5 74.5 88 66.5C78.8 67.8 67.5 65.2 59 60C48.5 53.6 43 44 43 44C43 44 37.5 54.8 27.5 64.2Z" fill="#38BDF8"/>
       </svg>
     </div>
-    <h1>Marco López</h1>
-    <div class="brand-sub">ML SEGUROS</div>
-    <div class="role">Productor Asesor de Seguros · Mat. SSN 95.503</div>
+    <div class="brand-block">
+      <h1>ML SEGUROS</h1>
+      <div class="who"><strong>Marco López</strong><span class="sep"> · </span><span class="rl">Productor Asesor de Seguros · <span class="nw">Mat. SSN 95.503</span></span></div>
+    </div>
   </header>
 
   <!-- CARRUSEL -->
@@ -306,7 +311,7 @@
   </details>
   </div>
 
-  <div class="question" style="margin-top:28px">Hablá conmigo</div>
+  <div class="question" style="margin-top:28px">Contacto</div>
   <div class="contact">
     <a class="btn-contact wa" href="https://wa.me/5491125002412" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
@@ -319,7 +324,7 @@
   </div>
 
   <footer>
-    <strong>Marco López · ML Seguros</strong><br>
+    <strong>ML Seguros · Marco López</strong><br>
     Productor Asesor de Seguros · Mat. SSN 95.503
   </footer>
 </div>
