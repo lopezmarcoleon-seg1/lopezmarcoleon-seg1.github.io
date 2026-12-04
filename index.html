@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marco López · ML Seguros</title>
+<meta name="description" content="Marco López, Productor Asesor de Seguros (Mat. SSN 95.503). Autogestión de pólizas, siniestros y pagos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-dark: #1E1B4B;
+    --blue-medium: #2563EB;
+    --blue-bright: #38BDF8;
+    --grey-light: #F1F5F9;
+    --grey-border: #E2E8F0;
+    --text-dark: #0F172A;
+    --text-muted: #64748B;
+    --white: #FFFFFF;
+    --bg: #F8FAFC;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text-dark);
+    font-family: 'Montserrat', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 32px 16px 96px; }
+
+  /* HEADER */
+  header { text-align: center; margin-bottom: 22px; }
+  footer { margin-top: 18px !important; }
+  .logo { width: 68px; height: 68px; margin: 0 auto 12px; }
+  .logo svg { width: 100%; height: 100%; }
+  h1 { font-size: 24px; font-weight: 700; color: var(--navy-dark); letter-spacing: -0.02em; }
+  .brand-sub { font-size: 13px; font-weight: 800; color: var(--blue-bright); letter-spacing: 0.12em; margin-top: 2px; }
+  .role { font-size: 11px; letter-spacing: 0.05em; color: var(--text-muted); margin-top: 8px; font-weight: 600; text-transform: uppercase; }
+
+  /* CONTACTO */
+  .contact { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 22px; }
+  .btn-contact {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+    padding: 10px 6px; border-radius: 10px; text-decoration: none;
+    font-size: 12px; font-weight: 600; color: var(--white);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: transform .2s ease;
+  }
+  .btn-contact:hover { transform: translateY(-2px); }
+  .btn-contact svg { width: 20px; height: 20px; fill: currentColor; }
+  .btn-contact.wa { background: #25D366; }
+  .btn-contact.mail { background: var(--navy-dark); }
+  .btn-contact.ig { background: var(--blue-medium); }
+
+  /* AVISO */
+  .notice {
+    background: var(--white); border-left: 4px solid var(--blue-bright); border-radius: 8px;
+    padding: 14px 16px; font-size: 13px; line-height: 1.55; color: #334155;
+    margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  }
+  .notice strong { color: var(--navy-dark); }
+
+  /* PREGUNTA PRINCIPAL */
+  .question { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 10px 2px; }
+
+  /* ACORDEÓN DE ACCIONES */
+  details.action {
+    background: var(--white); border: 1px solid var(--grey-border); border-radius: 12px;
+    margin-bottom: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  }
+  details.action[open] { border-color: var(--blue-bright); }
+  details.action > summary {
+    list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
+    padding: 15px 16px; font-size: 15px; font-weight: 700; color: var(--navy-dark);
+  }
+  details.action > summary::-webkit-details-marker { display: none; }
+  summary .ico {
+    width: 36px; height: 36px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center;
+    background: #EFF6FF; color: var(--blue-medium);
+  }
+  summary .ico svg { width: 20px; height: 20px; }
+  summary .lbl { flex: 1; }
+  summary .lbl small { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-muted); margin-top: 2px; }
+  summary .chev { color: var(--blue-bright); font-size: 20px; transition: transform .2s ease; }
+  details[open] > summary .chev { transform: rotate(90deg); }
+  .panel { padding: 0 16px 16px; }
+  .panel .hint { font-size: 12px; color: var(--text-muted); margin: 2px 0 10px; line-height: 1.5; }
+
+  /* CTA DESTACADO */
+  a.cta {
+    display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--white);
+    background: linear-gradient(135deg, var(--navy-dark), #2B2663); border-radius: 10px;
+    padding: 13px 14px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(30,27,75,.15);
+  }
+  a.cta .t { flex: 1; font-size: 14px; font-weight: 700; }
+  a.cta .t small { display: block; font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,.75); margin-top: 2px; }
+  a.cta .chev { color: var(--blue-bright); font-size: 18px; font-weight: 700; }
+
+  /* FILAS POR COMPAÑÍA */
+  .co { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid var(--grey-border); border-radius: 10px; margin-bottom: 8px; text-decoration: none; background: var(--white); transition: border-color .15s ease, transform .15s ease; }
+  .co:hover { border-color: var(--blue-bright); transform: translateY(-1px); }
+  .co .name { flex: 1; font-size: 13.5px; font-weight: 600; color: var(--text-dark); }
+  .co .name small { display: block; font-size: 11.5px; font-weight: 500; color: var(--text-muted); margin-top: 1px; }
+  .co .chev { color: var(--blue-bright); font-weight: 700; }
+  .badge { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; padding: 3px 7px; border-radius: 10px; background: #EFF6FF; color: var(--blue-medium); white-space: nowrap; }
+  .badge.info { background: var(--grey-light); color: var(--text-muted); }
+  .sub-h { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin: 12px 0 8px; }
+
+  /* CARRUSEL */
+  .carousel-wrap { margin: 28px 0 8px; }
+  .carousel-title { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 10px 2px; }
+  .carousel { position: relative; border-radius: 14px; overflow: hidden; background: var(--navy-dark); aspect-ratio: 4 / 5; box-shadow: 0 6px 18px rgba(30,27,75,.18); }
+  .track { display: flex; height: 100%; transition: transform .6s ease; }
+  .slide { min-width: 100%; height: 100%; position: relative; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .slide.text { display: flex; flex-direction: column; justify-content: flex-end; padding: 26px 22px; color: var(--white);
+    background: radial-gradient(circle at 85% 15%, rgba(56,189,248,.35), transparent 55%), linear-gradient(160deg, #2B2663, var(--navy-dark)); }
+  .slide.text .k { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--blue-bright); text-transform: uppercase; }
+  .slide.text h3 { font-size: 26px; font-weight: 800; line-height: 1.15; margin: 8px 0 10px; }
+  .slide.text p { font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.82); }
+  .slide.text a { display: inline-block; margin-top: 16px; background: var(--blue-bright); color: var(--navy-dark); text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 14px; border-radius: 8px; }
+  .dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; }
+  .dots button { width: 7px; height: 7px; border-radius: 50%; border: 0; background: rgba(255,255,255,.4); cursor: pointer; padding: 0; }
+  .dots button.on { background: var(--white); width: 18px; border-radius: 4px; }
+
+  footer { text-align: center; font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-top: 26px; }
+  footer strong { color: var(--navy-dark); }
+  .wa-float { position: fixed; right: 16px; bottom: 16px; width: 54px; height: 54px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0,0,0,.2); z-index: 10; }
+  .wa-float svg { width: 28px; height: 28px; fill: #fff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M72.5 35.8C65.2 26.5 53.1 21 40 21C28.2 21 18.5 25.5 12 33.5C21.2 32.2 32.5 34.8 41 40C51.5 46.4 57 56 57 56C57 56 62.5 45.2 72.5 35.8Z" fill="#2563EB"/>
+        <path d="M27.5 64.2C34.8 73.5 46.9 79 60 79C71.8 79 81.5 74.5 88 66.5C78.8 67.8 67.5 65.2 59 60C48.5 53.6 43 44 43 44C43 44 37.5 54.8 27.5 64.2Z" fill="#38BDF8"/>
+      </svg>
+    </div>
+    <h1>Marco López</h1>
+    <div class="brand-sub">ML SEGUROS</div>
+    <div class="role">Productor Asesor de Seguros · Mat. SSN 95.503</div>
+  </header>
+
+  <div class="notice">
+    <strong>Autogestionate fácil y rápido.</strong> Elegí qué necesitás y después tu aseguradora.<br>
+    ⚠️ El plazo para denunciar un siniestro es de <strong>3 días</strong> desde que ocurrió el hecho.
+  </div>
+
+  <div class="question">¿Qué necesitás hacer?</div>
+
+  <!-- 1. SINIESTRO -->
+  <details class="action">
+    <summary>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></span>
+      <span class="lbl">Denunciar un siniestro<small>Choque, robo, granizo, cristales, daños</small></span>
+      <span class="chev">›</span>
+    </summary>
+    <div class="panel">
+      <a class="cta" href="https://forms.gle/PTR7Na2KyFm6HYdJ6" target="_blank" rel="noopener">
+        <span class="t">Formulario de denuncia<small>Sirve para cualquier compañía. Yo la gestiono.</small></span>
+        <span class="chev">›</span>
+      </a>
+      <div class="sub-h">O directo con tu aseguradora</div>
+      <a class="co" href="https://appsc.provinciaseguros.com.ar/webclientes/#/login" target="_blank" rel="noopener">
+        <span class="name">Provincia Seguros<small>Denuncia desde el portal de asegurados</small></span><span class="badge">directa</span>
+      </a>
+      <a class="co" href="https://api.whatsapp.com/send/?phone=5491139898000" target="_blank" rel="noopener">
+        <span class="name">Seguros Rivadavia<small>Denuncia por WhatsApp de la compañía</small></span><span class="badge">directa</span>
+      </a>
+      <a class="co" href="https://rus.com.ar/login" target="_blank" rel="noopener">
+        <span class="name">RUS Seguros<small>Denuncia desde el portal de asegurados</small></span><span class="badge">directa</span>
+      </a>
+      <a class="co" href="https://www.fedpat.com.ar/informacion-util/siniestros-asegurados/" target="_blank" rel="noopener">
+        <span class="name">Federación Patronal<small>La denuncia la cargo yo: usá el formulario</small></span><span class="badge info">info</span>
+      </a>
+    </div>
+  </details>
+
+  <!-- 2. PÓLIZA -->
+  <details class="action">
+    <summary>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15l3 3 3-3"/></svg></span>
+      <span class="lbl">Descargar mi póliza<small>Póliza, tarjeta de circulación, certificados</small></span>
+      <span class="chev">›</span>
+    </summary>
+    <div class="panel">
+      <p class="hint">Las 24 hs por WhatsApp o desde el portal de tu compañía.</p>
+      <div class="sub-h">WhatsApp 24 hs</div>
+      <a class="co" href="https://api.whatsapp.com/send/?phone=5492214290200" target="_blank" rel="noopener"><span class="name">Federación Patronal</span><span class="chev">›</span></a>
+      <a class="co" href="https://api.whatsapp.com/send/?phone=5491139898000" target="_blank" rel="noopener"><span class="name">Seguros Rivadavia</span><span class="chev">›</span></a>
+      <a class="co" href="https://api.whatsapp.com/send/?phone=5493442657777" target="_blank" rel="noopener"><span class="name">RUS Seguros</span><span class="chev">›</span></a>
+      <a class="co" href="https://api.whatsapp.com/send/?phone=5491121837633&text=Hola%20asistente%20virtual%20de%20Provincia%20Seguros" target="_blank" rel="noopener"><span class="name">Provincia Seguros<small>Asistente virtual</small></span><span class="chev">›</span></a>
+      <div class="sub-h">Portal de asegurados</div>
+      <a class="co" href="https://self2.fedpat.com.ar/autogestion/ui#/login" target="_blank" rel="noopener"><span class="name">Federación Patronal</span><span class="chev">›</span></a>
+      <a class="co" href="https://appsc.provinciaseguros.com.ar/webclientes/#/login" target="_blank" rel="noopener"><span class="name">Provincia Seguros</span><span class="chev">›</span></a>
+      <a class="co" href="https://autogestion.segurosrivadavia.com/" target="_blank" rel="noopener"><span class="name">Seguros Rivadavia</span><span class="chev">›</span></a>
+      <a class="co" href="https://rus.com.ar/login" target="_blank" rel="noopener"><span class="name">RUS Seguros</span><span class="chev">›</span></a>
+      <p class="hint" style="margin-top:10px">¿No la encontrás? Buscá en tu mail por número de póliza o patente.</p>
+    </div>
+  </details>
+
+  <!-- 3. PAGOS -->
+  <details class="action">
+    <summary>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
+      <span class="lbl">Pagar o ver medios de pago<small>Tarjeta, débito, transferencia, cupón</small></span>
+      <span class="chev">›</span>
+    </summary>
+    <div class="panel">
+      <a class="co" href="https://www.fedpat.com.ar/informacion-util/medios-de-pago" target="_blank" rel="noopener"><span class="name">Federación Patronal</span><span class="chev">›</span></a>
+      <a class="co" href="https://www.provinciaseguros.com.ar/medios-de-pago" target="_blank" rel="noopener"><span class="name">Provincia Seguros</span><span class="chev">›</span></a>
+      <a class="co" href="https://www.segurosrivadavia.com/medios-de-pago" target="_blank" rel="noopener"><span class="name">Seguros Rivadavia</span><span class="chev">›</span></a>
+      <a class="co" href="https://riouruguay.com.ar/pagos" target="_blank" rel="noopener"><span class="name">RUS Seguros</span><span class="chev">›</span></a>
+    </div>
+  </details>
+
+  <!-- 4. LLAMAR / AUXILIO -->
+  <details class="action">
+    <summary>
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
+      <span class="lbl">Llamar a mi aseguradora<small>Atención, auxilio y asistencia</small></span>
+      <span class="chev">›</span>
+    </summary>
+    <div class="panel">
+      <a class="co" href="tel:08102225588"><span class="name">Federación Patronal<small>0810 222 5588</small></span><span class="chev">›</span></a>
+      <a class="co" href="tel:08102222444"><span class="name">Provincia Seguros<small>0810 222 2444 · Auxilio 0800 333 2020</small></span><span class="chev">›</span></a>
+      <a class="co" href="tel:08109993200"><span class="name">Seguros Rivadavia<small>0810 999 3200</small></span><span class="chev">›</span></a>
+      <a class="co" href="tel:08008887787"><span class="name">RUS Seguros<small>0800 888 7787 / 0800 555 5787</small></span><span class="chev">›</span></a>
+    </div>
+  </details>
+
+  <!-- CARRUSEL -->
+  <section class="carousel-wrap" aria-label="Productos">
+    <div class="carousel-title">Coberturas</div>
+    <div class="carousel" id="carousel">
+      <div class="track" id="track">
+        <!--
+          Para usar imágenes: subí el archivo a la carpeta img/ y reemplazá un slide por:
+          <div class="slide"><img src="img/nombre.jpg" alt="Descripción"></div>
+        -->
+        <div class="slide text"><span class="k">Hogar y comercio</span><h3>Seguros integrales</h3><p>Incendio, robo, cristales y responsabilidad civil para tu casa, consorcio o negocio.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20un%20seguro%20integral" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
+        <div class="slide text"><span class="k">Alquileres y contratos</span><h3>Caución</h3><p>Garantía de alquiler y cauciones para obras y servicios, sin garante propietario.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20una%20cauci%C3%B3n" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
+        <div class="slide text"><span class="k">Personas</span><h3>Accidentes personales</h3><p>Individual o colectivo, para trabajadores, alumnos y actividades.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20accidentes%20personales" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
+        <div class="slide text"><span class="k">Vehículos</span><h3>Autos y motos</h3><p>Terceros completos o todo riesgo, comparando entre varias compañías.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20mi%20veh%C3%ADculo" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
+        <div class="slide text"><span class="k">Futuro</span><h3>Vida y retiro</h3><p>Protegé a tu familia y armá un ahorro para tu retiro.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20info%20de%20vida%20y%20retiro" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
+
+  <div class="question" style="margin-top:28px">Hablá conmigo</div>
+  <div class="contact">
+    <a class="btn-contact wa" href="https://wa.me/5491125002412" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      WhatsApp
+    </a>
+    <a class="btn-contact mail" href="mailto:lopezmarcoleon@gmail.com">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      Email
+    </a>
+    <a class="btn-contact ig" href="https://instagram.com/mlopez.seguros" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
+      Instagram
+    </a>
+  </div>
+
+  <footer>
+    <strong>Marco López · ML Seguros</strong><br>
+    Productor Asesor de Seguros · Mat. SSN 95.503
+  </footer>
+</div>
+
+<a class="wa-float" href="https://wa.me/5491125002412" target="_blank" rel="noopener" aria-label="Escribime por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<script>
+  // Solo un acordeón abierto a la vez
+  document.querySelectorAll('details.action').forEach(d => {
+    d.addEventListener('toggle', () => {
+      if (d.open) document.querySelectorAll('details.action').forEach(o => { if (o !== d) o.open = false; });
+    });
+  });
+
+  // Carrusel automático
+  (function () {
+    const track = document.getElementById('track');
+    const dotsEl = document.getElementById('dots');
+    const slides = track.children.length;
+    let i = 0, timer;
+    for (let n = 0; n < slides; n++) {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', 'Ir a la imagen ' + (n + 1));
+      b.addEventListener('click', () => { go(n); restart(); });
+      dotsEl.appendChild(b);
+    }
+    function go(n) {
+      i = (n + slides) % slides;
+      track.style.transform = 'translateX(' + (-100 * i) + '%)';
+      [...dotsEl.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    }
+    function restart() { clearInterval(timer); timer = setInterval(() => go(i + 1), 5000); }
+    // Deslizar con el dedo
+    let x0 = null;
+    track.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); }
+      x0 = null;
+    });
+    go(0); restart();
+  })();
+</script>
+</body>
+</html>
