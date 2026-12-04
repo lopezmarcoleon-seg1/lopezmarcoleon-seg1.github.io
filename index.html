@@ -42,6 +42,24 @@
   a { color: inherit; }
   .wrap { max-width: 480px; margin: 0 auto; padding: 28px 16px 96px; }
 
+  /* MENÚ */
+  html { scroll-behavior: smooth; }
+  [id="coberturas"], [id="tramites"], [id="contacto"] { scroll-margin-top: 72px; }
+  .topbar { position: sticky; top: 0; z-index: 20; background: rgba(248,250,252,.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s ease, box-shadow .2s ease; }
+  .topbar.scrolled { border-bottom-color: var(--grey-border); box-shadow: 0 2px 10px rgba(15,23,42,.04); }
+  .topbar-in { max-width: 480px; margin: 0 auto; padding: 0 16px; height: 54px; display: flex; align-items: center; justify-content: space-between; position: relative; }
+  .tb-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--navy-dark); font-weight: 800; font-size: 13px; letter-spacing: .1em; opacity: 0; pointer-events: none; transition: opacity .25s ease; }
+  .topbar.scrolled .tb-brand { opacity: 1; pointer-events: auto; }
+  .tb-brand svg { width: 26px; height: 26px; }
+  .tb-toggle { width: 40px; height: 40px; border: 0; background: transparent; color: var(--navy-dark); border-radius: 10px; cursor: pointer; display: grid; place-items: center; margin-left: auto; }
+  .tb-toggle:hover { background: var(--grey-light); }
+  .tb-toggle svg { width: 22px; height: 22px; }
+  .tb-links { display: none; position: absolute; top: 54px; right: 12px; min-width: 190px; background: var(--white); border: 1px solid var(--grey-border); border-radius: 12px; box-shadow: 0 10px 28px rgba(15,23,42,.12); padding: 6px; flex-direction: column; }
+  .tb-links.open { display: flex; }
+  .tb-links a { text-decoration: none; color: var(--navy-dark); font-weight: 600; font-size: 14px; padding: 11px 12px; border-radius: 8px; }
+  .tb-links a:hover { background: var(--grey-light); color: var(--blue-medium); }
+  .wrap { padding-top: 12px !important; }
+
   /* HEADER */
   header { text-align: center; margin-bottom: 22px; }
   footer { margin-top: 18px !important; }
@@ -153,6 +171,10 @@
 
   /* COMPUTADORA */
   @media (min-width: 900px) {
+    .topbar-in { max-width: 1080px; padding: 0 32px; height: 60px; }
+    .tb-toggle { display: none; }
+    .tb-links { display: flex !important; position: static; flex-direction: row; gap: 4px; background: transparent; border: 0; box-shadow: none; padding: 0; min-width: 0; margin-left: auto; }
+    .tb-links a { font-size: 14px; padding: 8px 14px; }
     .wrap { max-width: 1080px; padding: 40px 32px 96px; }
     header { display: flex; align-items: center; justify-content: center; gap: 18px; text-align: left; margin-bottom: 28px; }
     .logo { margin: 0; width: 64px; height: 64px; }
@@ -187,7 +209,20 @@
   .wa-float svg { width: 28px; height: 28px; fill: #fff; }
 </style>
 </head>
-<body>
+<body id="top">
+<nav class="topbar" id="topbar">
+  <div class="topbar-in">
+    <a class="tb-brand" href="#top" aria-label="Inicio"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M72.5 35.8C65.2 26.5 53.1 21 40 21C28.2 21 18.5 25.5 12 33.5C21.2 32.2 32.5 34.8 41 40C51.5 46.4 57 56 57 56C57 56 62.5 45.2 72.5 35.8Z" fill="#2563EB"/><path d="M27.5 64.2C34.8 73.5 46.9 79 60 79C71.8 79 81.5 74.5 88 66.5C78.8 67.8 67.5 65.2 59 60C48.5 53.6 43 44 43 44C43 44 37.5 54.8 27.5 64.2Z" fill="#38BDF8"/></svg><span>ML SEGUROS</span></a>
+    <button class="tb-toggle" id="tbToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="tbLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="tb-links" id="tbLinks">
+      <a href="#coberturas">Coberturas</a>
+      <a href="#tramites">Trámites</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
 <div class="wrap">
 
   <header>
@@ -204,7 +239,7 @@
   </header>
 
   <!-- CARRUSEL -->
-  <section class="carousel-wrap" aria-label="Productos">
+  <section class="carousel-wrap" id="coberturas" aria-label="Coberturas">
         <div class="carousel" id="carousel">
       <div class="track" id="track">
         <div class="slide text"><svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 98H112"/><path d="M16 98V64L38 46L60 64V98"/><path d="M32 98V80H44V98"/><path class="s" d="M24 70H30M46 70H52"/><path d="M66 98V56H108V98"/><path d="M64 56L70 46H104L110 56"/><path class="s" d="M70 46V56M78 46V56M86 46V56M94 46V56M102 46V56"/><rect x="72" y="64" width="14" height="12" rx="1"/><path d="M92 98V72H102V98"/></svg><span class="k">Hogar y comercio</span><h3>Seguros integrales</h3><p>Incendio, robo, daños, cristales y responsabilidad civil para tu casa, consorcio o negocio.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20un%20seguro%20integral" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
@@ -225,7 +260,7 @@
     <strong>Autogestionate fácil y rápido.</strong> Elegí qué necesitás y después tu aseguradora.
   </div>
 
-  <div class="question">¿Qué necesitás hacer?</div>
+  <div class="question" id="tramites">¿Qué necesitás hacer?</div>
 
   <div class="actions">
   <!-- 1. SINIESTRO -->
@@ -311,7 +346,7 @@
   </details>
   </div>
 
-  <div class="question" style="margin-top:28px">Contacto</div>
+  <div class="question" id="contacto" style="margin-top:28px">Contacto</div>
   <div class="contact">
     <a class="btn-contact wa" href="https://wa.me/5491125002412" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
@@ -334,6 +369,21 @@
 </a>
 
 <script>
+  // Menú
+  (function () {
+    const bar = document.getElementById('topbar');
+    const btn = document.getElementById('tbToggle');
+    const links = document.getElementById('tbLinks');
+    btn.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { links.classList.remove('open'); btn.setAttribute('aria-expanded', false); }));
+    document.addEventListener('click', e => { if (!bar.contains(e.target)) { links.classList.remove('open'); btn.setAttribute('aria-expanded', false); } });
+    const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 110);
+    window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  })();
+
   // Solo un acordeón abierto a la vez
   document.querySelectorAll('details.action').forEach(d => {
     d.addEventListener('toggle', () => {
