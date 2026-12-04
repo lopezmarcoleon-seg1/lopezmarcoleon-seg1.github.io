@@ -29,7 +29,7 @@
     min-height: 100vh;
   }
   a { color: inherit; }
-  .wrap { max-width: 480px; margin: 0 auto; padding: 32px 16px 96px; }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 16px 16px 96px; }
 
   /* HEADER */
   header { text-align: center; margin-bottom: 22px; }
@@ -109,18 +109,18 @@
   .sub-h { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin: 12px 0 8px; }
 
   /* CARRUSEL */
-  .carousel-wrap { margin: 28px 0 8px; }
+  .carousel-wrap { margin: 0 0 24px; }
   .carousel-title { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 10px 2px; }
-  .carousel { position: relative; border-radius: 14px; overflow: hidden; background: var(--navy-dark); aspect-ratio: 4 / 5; box-shadow: 0 6px 18px rgba(30,27,75,.18); }
+  .carousel { position: relative; border-radius: 14px; overflow: hidden; background: var(--navy-dark); aspect-ratio: 4 / 3; box-shadow: 0 6px 18px rgba(30,27,75,.18); }
   .track { display: flex; height: 100%; transition: transform .6s ease; }
   .slide { min-width: 100%; height: 100%; position: relative; }
   .slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .slide.text { display: flex; flex-direction: column; justify-content: flex-end; padding: 26px 22px; color: var(--white);
+  .slide.text { display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 20px 30px; color: var(--white);
     background: radial-gradient(circle at 85% 15%, rgba(56,189,248,.35), transparent 55%), linear-gradient(160deg, #2B2663, var(--navy-dark)); }
   .slide.text .k { font-size: 11px; font-weight: 700; letter-spacing: .12em; color: var(--blue-bright); text-transform: uppercase; }
-  .slide.text h3 { font-size: 26px; font-weight: 800; line-height: 1.15; margin: 8px 0 10px; }
+  .slide.text h3 { font-size: 23px; font-weight: 800; line-height: 1.15; margin: 6px 0 6px; }
   .slide.text p { font-size: 13.5px; line-height: 1.5; color: rgba(255,255,255,.82); }
-  .slide.text a { display: inline-block; margin-top: 16px; background: var(--blue-bright); color: var(--navy-dark); text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 14px; border-radius: 8px; }
+  .slide.text a { display: inline-block; align-self: flex-start; margin-top: 12px; background: var(--blue-bright); color: var(--navy-dark); text-decoration: none; font-weight: 700; font-size: 13px; padding: 10px 14px; border-radius: 8px; }
   .dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px; }
   .dots button { width: 7px; height: 7px; border-radius: 50%; border: 0; background: rgba(255,255,255,.4); cursor: pointer; padding: 0; }
   .dots button.on { background: var(--white); width: 18px; border-radius: 4px; }
@@ -133,6 +133,24 @@
 </head>
 <body>
 <div class="wrap">
+
+  <!-- CARRUSEL -->
+  <section class="carousel-wrap" aria-label="Productos">
+        <div class="carousel" id="carousel">
+      <div class="track" id="track">
+        <!--
+          Para usar imágenes: subí el archivo a la carpeta img/ y reemplazá un slide por:
+          <div class="slide"><img src="img/nombre.jpg" alt="Descripción"></div>
+        -->
+        <div class="slide text"><span class="k">Hogar y comercio</span><h3>Seguros integrales</h3><p>Incendio, robo, cristales y responsabilidad civil para tu casa, consorcio o negocio.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20un%20seguro%20integral" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
+        <div class="slide text"><span class="k">Alquileres y contratos</span><h3>Caución</h3><p>Garantía de alquiler y cauciones para obras y servicios, sin garante propietario.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20una%20cauci%C3%B3n" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
+        <div class="slide text"><span class="k">Personas</span><h3>Accidentes personales</h3><p>Individual o colectivo, para trabajadores, alumnos y actividades.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20accidentes%20personales" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
+        <div class="slide text"><span class="k">Vehículos</span><h3>Autos y motos</h3><p>Terceros completos o todo riesgo, comparando entre varias compañías.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20mi%20veh%C3%ADculo" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
+        <div class="slide text"><span class="k">Futuro</span><h3>Vida y retiro</h3><p>Protegé a tu familia y armá un ahorro para tu retiro.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20info%20de%20vida%20y%20retiro" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </section>
 
   <header>
     <div class="logo" aria-hidden="true">
@@ -233,25 +251,6 @@
       <a class="co" href="tel:08008887787"><span class="name">RUS Seguros<small>0800 888 7787 / 0800 555 5787</small></span><span class="chev">›</span></a>
     </div>
   </details>
-
-  <!-- CARRUSEL -->
-  <section class="carousel-wrap" aria-label="Productos">
-    <div class="carousel-title">Coberturas</div>
-    <div class="carousel" id="carousel">
-      <div class="track" id="track">
-        <!--
-          Para usar imágenes: subí el archivo a la carpeta img/ y reemplazá un slide por:
-          <div class="slide"><img src="img/nombre.jpg" alt="Descripción"></div>
-        -->
-        <div class="slide text"><span class="k">Hogar y comercio</span><h3>Seguros integrales</h3><p>Incendio, robo, cristales y responsabilidad civil para tu casa, consorcio o negocio.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20un%20seguro%20integral" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
-        <div class="slide text"><span class="k">Alquileres y contratos</span><h3>Caución</h3><p>Garantía de alquiler y cauciones para obras y servicios, sin garante propietario.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20una%20cauci%C3%B3n" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
-        <div class="slide text"><span class="k">Personas</span><h3>Accidentes personales</h3><p>Individual o colectivo, para trabajadores, alumnos y actividades.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20accidentes%20personales" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
-        <div class="slide text"><span class="k">Vehículos</span><h3>Autos y motos</h3><p>Terceros completos o todo riesgo, comparando entre varias compañías.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20mi%20veh%C3%ADculo" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
-        <div class="slide text"><span class="k">Futuro</span><h3>Vida y retiro</h3><p>Protegé a tu familia y armá un ahorro para tu retiro.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20info%20de%20vida%20y%20retiro" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
-      </div>
-      <div class="dots" id="dots"></div>
-    </div>
-  </section>
 
   <div class="question" style="margin-top:28px">Hablá conmigo</div>
   <div class="contact">
