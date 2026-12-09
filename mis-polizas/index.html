@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis pólizas · ML Seguros</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --navy:#1E1B4B; --blue:#2563EB; --sky:#38BDF8; --bg:#F5F7FB; --muted:#64748B; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Montserrat,Arial,sans-serif; background:var(--bg); color:var(--navy); }
+  .wrap { max-width:480px; margin:0 auto; padding:28px 18px 40px; }
+  header { display:flex; align-items:center; gap:12px; margin-bottom:22px; }
+  header svg { width:40px; height:40px; }
+  header b { font-size:20px; font-weight:800; letter-spacing:.5px; }
+  header span { display:block; font-size:12px; color:var(--muted); font-weight:500; }
+  .card { background:#fff; border-radius:16px; padding:22px 18px; box-shadow:0 2px 10px rgba(30,27,75,.06); border:1px solid #E6EAF2; }
+  h1 { font-size:20px; margin:0 0 6px; }
+  p { font-size:14px; line-height:1.5; color:#334155; margin:0 0 14px; }
+  label { font-size:12px; font-weight:600; color:var(--muted); display:block; margin-bottom:6px; }
+  input { width:100%; font:inherit; font-size:16px; padding:12px 14px; border:1px solid #CBD5E1; border-radius:10px; margin-bottom:14px; color:var(--navy); }
+  input:focus { outline:2px solid var(--sky); border-color:transparent; }
+  button, .btn { display:block; width:100%; text-align:center; font:inherit; font-weight:700; font-size:15px; padding:13px; border:0; border-radius:10px; background:var(--navy); color:#fff; cursor:pointer; text-decoration:none; }
+  button[disabled] { opacity:.6; cursor:default; }
+  .link { background:none; color:var(--blue); font-weight:600; font-size:13px; padding:10px 0 0; }
+  .wa { background:#25D366; color:#fff; margin-top:10px; }
+  .msg { font-size:13px; padding:10px 12px; border-radius:10px; margin-bottom:14px; display:none; }
+  .msg.err { background:#FEF2F2; color:#B91C1C; display:block; }
+  .msg.ok { background:#EFF6FF; color:#1E40AF; display:block; }
+  .pol { border:1px solid #E6EAF2; border-radius:14px; padding:14px; margin-bottom:12px; }
+  .pol .top { display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.4px; }
+  .pol h2 { font-size:16px; margin:6px 0 4px; }
+  .pol .bien { font-size:13px; color:#334155; margin-bottom:6px; }
+  .pol .vig { font-size:12px; color:var(--muted); margin-bottom:12px; }
+  .pol .btn { padding:11px; font-size:14px; }
+  .pol .btn.alt { background:#fff; color:var(--navy); border:1px solid var(--navy); }
+  .spam { font-size:13px; background:#FFF7ED; color:#9A3412; border:1px solid #FED7AA; border-radius:10px; padding:10px 12px; margin-bottom:14px; }
+  .hide { display:none; }
+  footer { text-align:center; font-size:11px; color:var(--muted); margin-top:22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M72.5 35.8C65.2 26.5 53.1 21 40 21C28.2 21 18.5 25.5 12 33.5C21.2 32.2 32.5 34.8 41 40C51.5 46.4 57 56 57 56C57 56 62.5 45.2 72.5 35.8Z" fill="#2563EB"/><path d="M27.5 64.2C34.8 73.5 46.9 79 60 79C71.8 79 81.5 74.5 88 66.5C78.8 67.8 67.5 65.2 59 60C48.5 53.6 43 44 43 44C43 44 37.5 54.8 27.5 64.2Z" fill="#38BDF8"/></svg>
+    <a href="/" style="display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none"><div><b>ML SEGUROS</b><span>Mis pólizas</span></div></a>
+  </header>
+
+  <div class="card" id="paso1">
+    <h1>Consultá tus pólizas</h1>
+    <p>Ingresá tu DNI o CUIT. Vas a recibir un código en el mail registrado en tu póliza para ver tus pólizas vigentes.</p>
+    <div class="msg" id="m1"></div>
+    <label for="doc">DNI o CUIT (solo números)</label>
+    <input id="doc" inputmode="numeric" autocomplete="off" maxlength="13" placeholder="30123456">
+    <button id="b1" onclick="pedir()">Enviarme el código</button>
+  </div>
+
+  <div class="card hide" id="paso2">
+    <h1>Revisá tu mail</h1>
+    <p id="dest">Si el DNI está registrado, se envió un código de 6 números al mail de tu póliza.</p>
+    <div class="spam"><b>¿No lo ves?</b> Puede tardar un minuto. Revisá la carpeta de <b>Spam</b> o <b>Correo no deseado</b>.</div>
+    <div class="msg" id="m2"></div>
+    <label for="cod">Código</label>
+    <input id="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+    <button id="b2" onclick="ver()">Ver mis pólizas</button>
+    <a class="btn wa" href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20no%20me%20lleg%C3%B3%20el%20c%C3%B3digo%20para%20ver%20mi%20p%C3%B3liza." target="_blank">¿No llegó el código? Pedila por WhatsApp</a>
+    <button class="link" onclick="volver()">Usar otro DNI</button>
+  </div>
+
+  <div class="hide" id="paso3">
+    <div id="lista"></div>
+    <a class="btn wa" href="https://wa.me/5491125002412" target="_blank">¿Falta alguna? Pedila por WhatsApp</a>
+  </div>
+
+  <footer>Marco López · Productor Asesor de Seguros · Mat. SSN 95.503</footer>
+</div>
+<script>
+  // Los datos los responde el Apps Script del portal (doPost), sin usar las cuentas de Google del navegador.
+  const API = 'https://script.google.com/macros/s/AKfycbwBwEVbgXpYaD7GBnb4GGgq4zlDr3v1zdBJ8SqGOUzRVnkbEaT3xFvgplpz0xSezNY9/exec';
+  function api(datos) {
+    return fetch(API, { method: 'POST', credentials: 'omit', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos) })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  const $ = id => document.getElementById(id);
+  function msg(id, t, ok) { const e = $(id); e.textContent = t || ''; e.className = 'msg' + (t ? (ok ? ' ok' : ' err') : ''); }
+  function pedir() {
+    const m = $('doc').value.replace(/\D/g, ''); if (!m) return msg('m1', 'Escribí tu DNI o CUIT.');
+    $('b1').disabled = true; $('b1').textContent = 'Enviando…'; msg('m1', '');
+    api({ accion: 'codigo', doc: m }).then(r => {
+      $('b1').disabled = false; $('b1').textContent = 'Enviarme el código';
+      if (!r.ok) return msg('m1', r.error);
+      $('dest').textContent = r.mails && r.mails.length
+        ? 'Se envió un código de 6 números a ' + r.mails.join(' y ') + '.'
+        : 'Si el DNI está registrado, se envió un código de 6 números al mail de tu póliza.';
+      $('paso1').classList.add('hide'); $('paso2').classList.remove('hide'); $('cod').focus();
+    }).catch(() => { $('b1').disabled = false; $('b1').textContent = 'Enviarme el código'; msg('m1', 'Hubo un problema. Probá de nuevo.'); });
+  }
+  function ver() {
+    const c = $('cod').value.trim(); if (c.length !== 6) return msg('m2', 'El código tiene 6 números.');
+    $('b2').disabled = true; $('b2').textContent = 'Buscando…'; msg('m2', '');
+    api({ accion: 'ver', doc: $('doc').value.replace(/\D/g, ''), codigo: c }).then(r => {
+      $('b2').disabled = false; $('b2').textContent = 'Ver mis pólizas';
+      if (!r.ok) return msg('m2', r.error);
+      mostrar(r.polizas);
+    }).catch(() => { $('b2').disabled = false; $('b2').textContent = 'Ver mis pólizas'; msg('m2', 'Hubo un problema. Probá de nuevo.'); });
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch])); }
+  function mostrar(ps) {
+    $('paso2').classList.add('hide'); $('paso3').classList.remove('hide');
+    $('lista').innerHTML = ps.length ? ps.map(p =>
+      '<div class="pol card"><div class="top"><span>' + esc(p.compania) + '</span><span>N° ' + esc(p.numero) + '</span></div>' +
+      '<h2>' + esc(p.ramo) + '</h2><div class="bien">' + esc(p.bien) + '</div><div class="vig">Vigencia: ' + esc(p.vigencia) + '</div>' +
+      (p.pdf ? '<a class="btn" href="' + esc(p.pdf) + '" target="_blank">Ver póliza (PDF)</a>'
+             : p.whatsappCia
+               ? '<a class="btn alt" href="' + esc(p.whatsappCia) + '" target="_blank">Pedila al WhatsApp de ' + esc(p.ciaNombre) + ' (24 hs)</a>' +
+                 '<a class="link" style="display:block;text-align:center" href="' + esc(p.whatsapp) + '" target="_blank">O pedila por WhatsApp</a>'
+               : '<a class="btn alt" href="' + esc(p.whatsapp) + '" target="_blank">Pedir el PDF por WhatsApp</a>') +
+      '</div>').join('') : '<div class="card"><p>No hay pólizas vigentes con ese DNI.</p></div>';
+  }
+  function volver() { $('paso2').classList.add('hide'); $('paso1').classList.remove('hide'); $('cod').value = ''; msg('m2', ''); }
+  $('doc').addEventListener('keydown', e => { if (e.key === 'Enter') pedir(); });
+  $('cod').addEventListener('keydown', e => { if (e.key === 'Enter') ver(); });
+</script>
+</body>
+</html>
