@@ -87,14 +87,6 @@
   .btn-contact.mail { background: var(--navy-dark); }
   .btn-contact.ig { background: var(--blue-medium); }
 
-  /* AVISO */
-  .notice {
-    background: var(--white); border-left: 4px solid var(--blue-bright); border-radius: 8px;
-    padding: 14px 16px; font-size: 13px; line-height: 1.55; color: #334155;
-    margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-  }
-  .notice strong { color: var(--navy-dark); }
-
   /* PREGUNTA PRINCIPAL */
   .question { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 10px 2px; }
 
@@ -197,7 +189,6 @@
     .nav { width: 46px; height: 46px; }
     .nav.prev { left: 18px; } .nav.next { right: 18px; }
     .carousel-wrap { margin-bottom: 28px; }
-    .notice { text-align: center; border-left: 0; border-top: 4px solid var(--blue-bright); }
     .question { text-align: center; }
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
     details.action { margin-bottom: 0; }
@@ -209,6 +200,24 @@
   footer strong { color: var(--navy-dark); }
   .wa-float { position: fixed; right: 16px; bottom: 16px; width: 54px; height: 54px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 6px 16px rgba(0,0,0,.2); z-index: 10; }
   .wa-float svg { width: 28px; height: 28px; fill: #fff; }
+
+  /* MERCADO PAGO */
+  details.mp { background: linear-gradient(135deg, var(--navy-dark), #2B2663); color: var(--white); border-radius: 10px; margin-bottom: 12px; box-shadow: 0 4px 12px rgba(30,27,75,.15); }
+  details.mp > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 13px 14px; }
+  details.mp > summary::-webkit-details-marker { display: none; }
+  details.mp .t { flex: 1; font-size: 14px; font-weight: 700; }
+  details.mp .t small { display: block; font-size: 11.5px; font-weight: 500; color: rgba(255,255,255,.75); margin-top: 2px; }
+  details.mp ol { margin: 0 14px; padding: 12px 0 14px 20px; border-top: 1px solid rgba(255,255,255,.16); font-size: 13px; line-height: 1.5; }
+  details.mp li { margin-bottom: 5px; }
+
+  /* COLOR DE FONDO DE CADA PLACA */
+  .slide.text { background: radial-gradient(circle at 85% 15%, rgba(56,189,248,.35), transparent 55%), linear-gradient(160deg, var(--c1, #2B2663), var(--c2, #1E1B4B)); }
+  .slide:nth-child(1) { --c1:#5B2A9D; --c2:#35155F; }
+  .slide:nth-child(2) { --c1:#0F6670; --c2:#083B45; }
+  .slide:nth-child(3) { --c1:#1F4FB0; --c2:#152F73; }
+  .slide:nth-child(4) { --c1:#2B2663; --c2:#1E1B4B; }
+  .slide:nth-child(5) { --c1:#0B5F94; --c2:#083A60; }
+  .slide:nth-child(6) { --c1:#48389F; --c2:#292062; }
 </style>
 </head>
 <body id="top">
@@ -245,12 +254,12 @@
   <section class="carousel-wrap" id="coberturas" aria-label="Coberturas">
         <div class="carousel" id="carousel">
       <div class="track" id="track">
-        <div class="slide text"><svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 92H112"/><path d="M40 92A20 20 0 0 1 80 92"/><path class="s" d="M60 60V52M38 70L32 64M82 70L88 64M30 84H22M90 84H98"/><path class="s" d="M14 106H106"/><path d="M18 46L40 38L58 42L84 26L104 18"/><path d="M94 18H104V28"/></svg><span class="k">Futuro</span><h3>Vida y retiro</h3><p>Protegé a tu familia y armá un ahorro para tu retiro o un proyecto personal.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20info%20de%20vida%20y%20retiro" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
-        <div class="slide text"><svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 98H112"/><path d="M16 98V64L38 46L60 64V98"/><path d="M32 98V80H44V98"/><path class="s" d="M24 70H30M46 70H52"/><path d="M66 98V56H108V98"/><path d="M64 56L70 46H104L110 56"/><path class="s" d="M70 46V56M78 46V56M86 46V56M94 46V56M102 46V56"/><rect x="72" y="64" width="14" height="12" rx="1"/><path d="M92 98V72H102V98"/></svg><span class="k">Hogar y comercio</span><h3>Seguros integrales</h3><p>Incendio, robo, daños, cristales y responsabilidad civil para tu casa, consorcio o negocio.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20un%20seguro%20integral" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
-        <div class="slide text"><svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="18" width="52" height="70" rx="4"/><path class="s" d="M36 32H68M36 42H68M36 52H58"/><path d="M36 72C40 66 44 78 48 72S56 66 60 72"/><circle cx="84" cy="80" r="11"/><circle class="s" cx="84" cy="80" r="4"/><path d="M92 88L108 104"/><path d="M100 96L104 92M104 100L108 96"/></svg><span class="k">Alquileres y contratos</span><h3>Caución</h3><p>Garantías de alquiler y cauciones comerciales para tus contratos.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20una%20cauci%C3%B3n" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
-        <div class="slide text"><svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 82V72L26 69L38 55H74L88 69L104 72V82"/><path d="M14 82H23M37 82H83M97 82H104"/><circle cx="30" cy="84" r="7"/><circle cx="90" cy="84" r="7"/><path class="s" d="M44 69H82M58 55V69"/><path class="s" d="M8 104H24M40 104H56M72 104H88M104 104H112"/></svg><span class="k">Vehículos</span><h3>Autos y motos</h3><p>Todas las coberturas para tu vehículo, comparando entre distintas aseguradoras.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20mi%20veh%C3%ADculo" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
-        <div class="slide text"><svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="44" width="62" height="46" rx="6"/><path d="M34 44V36H56V44"/><path class="s" d="M14 62H76"/><path d="M40 62V68H50V62"/><path d="M70 66H108V74A6 6 0 0 0 108 86V94H70V86A6 6 0 0 0 70 74Z"/><path class="s" d="M86 68V92" stroke-dasharray="3 4"/></svg><span class="k">Profesionales y eventos</span><h3>Responsabilidad civil</h3><p>Para profesionales, actividades y eventos.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20responsabilidad%20civil" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
-        <div class="slide text"><svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="32" r="11"/><path d="M38 86C38 64 47 52 60 52S82 64 82 86"/><path d="M8 102H40L47 90L55 112L62 102H112"/></svg><span class="k">Personas</span><h3>Accidentes personales</h3><p>Individual o colectivo: para trabajadores, alumnos y actividades.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20accidentes%20personales" target="_blank" rel="noopener">Cotizar por WhatsApp</a></div>
+        <div class="slide text"><svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 92H112"/><path d="M40 92A20 20 0 0 1 80 92"/><path class="s" d="M60 60V52M38 70L32 64M82 70L88 64M30 84H22M90 84H98"/><path class="s" d="M14 106H106"/><path d="M18 46L40 38L58 42L84 26L104 18"/><path d="M94 18H104V28"/></svg><span class="k">Futuro</span><h3>Vida y retiro</h3><p>Protegé a tu familia y armá un ahorro para tu retiro o un proyecto personal.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20info%20de%20vida%20y%20retiro" target="_blank" rel="noopener">Solicitar cotización</a></div>
+        <div class="slide text"><svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 98H112"/><path d="M16 98V64L38 46L60 64V98"/><path d="M32 98V80H44V98"/><path class="s" d="M24 70H30M46 70H52"/><path d="M66 98V56H108V98"/><path d="M64 56L70 46H104L110 56"/><path class="s" d="M70 46V56M78 46V56M86 46V56M94 46V56M102 46V56"/><rect x="72" y="64" width="14" height="12" rx="1"/><path d="M92 98V72H102V98"/></svg><span class="k">Hogar y comercio</span><h3>Seguros integrales</h3><p>Incendio, robo, daños, cristales y responsabilidad civil para tu casa, consorcio o negocio.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20un%20seguro%20integral" target="_blank" rel="noopener">Solicitar cotización</a></div>
+        <div class="slide text"><svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="26" y="18" width="52" height="70" rx="4"/><path class="s" d="M36 32H68M36 42H68M36 52H58"/><path d="M36 72C40 66 44 78 48 72S56 66 60 72"/><circle cx="84" cy="80" r="11"/><circle class="s" cx="84" cy="80" r="4"/><path d="M92 88L108 104"/><path d="M100 96L104 92M104 100L108 96"/></svg><span class="k">Alquileres y contratos</span><h3>Caución</h3><p>Garantías de alquiler y cauciones comerciales para tus contratos.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20una%20cauci%C3%B3n" target="_blank" rel="noopener">Solicitar cotización</a></div>
+        <div class="slide text"><svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 82V72L26 69L38 55H74L88 69L104 72V82"/><path d="M14 82H23M37 82H83M97 82H104"/><circle cx="30" cy="84" r="7"/><circle cx="90" cy="84" r="7"/><path class="s" d="M44 69H82M58 55V69"/><path class="s" d="M8 104H24M40 104H56M72 104H88M104 104H112"/></svg><span class="k">Vehículos</span><h3>Autos y motos</h3><p>Todas las coberturas para tu vehículo, comparando entre distintas aseguradoras.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20mi%20veh%C3%ADculo" target="_blank" rel="noopener">Solicitar cotización</a></div>
+        <div class="slide text"><svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="44" width="62" height="46" rx="6"/><path d="M34 44V36H56V44"/><path class="s" d="M14 62H76"/><path d="M40 62V68H50V62"/><path d="M70 66H108V74A6 6 0 0 0 108 86V94H70V86A6 6 0 0 0 70 74Z"/><path class="s" d="M86 68V92" stroke-dasharray="3 4"/></svg><span class="k">Profesionales y eventos</span><h3>Responsabilidad civil</h3><p>Para profesionales, actividades y eventos.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20responsabilidad%20civil" target="_blank" rel="noopener">Solicitar cotización</a></div>
+        <div class="slide text"><svg class="art" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="60" cy="32" r="11"/><path d="M38 86C38 64 47 52 60 52S82 64 82 86"/><path d="M8 102H40L47 90L55 112L62 102H112"/></svg><span class="k">Personas</span><h3>Accidentes personales</h3><p>Individual o colectivo: para trabajadores, alumnos y actividades.</p><a href="https://wa.me/5491125002412?text=Hola%20Marco%2C%20quiero%20cotizar%20accidentes%20personales" target="_blank" rel="noopener">Solicitar cotización</a></div>
       </div>
       <button class="nav prev" id="prev" aria-label="Placa anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
       <button class="nav next" id="next" aria-label="Placa siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
@@ -258,10 +267,6 @@
     </div>
   </section>
 
-
-  <div class="notice">
-    <strong>Autogestionate fácil y rápido.</strong> Elegí qué necesitás y después tu aseguradora.
-  </div>
 
   <div class="question" id="tramites">¿Qué necesitás hacer?</div>
 
@@ -326,10 +331,21 @@
   <details class="action">
     <summary>
       <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span>
-      <span class="lbl">Pagar o ver medios de pago<small>Tarjeta, débito, transferencia, cupón</small></span>
+      <span class="lbl">Pagar o ver medios de pago<small>Mercado Pago, tarjeta, débito, cupón</small></span>
       <span class="chev">›</span>
     </summary>
     <div class="panel">
+      <details class="mp">
+        <summary><span class="t">Pagar con Mercado Pago<small>Federación Patronal y Seguros Rivadavia</small></span><span class="chev">›</span></summary>
+        <ol>
+          <li>Abrí Mercado Pago y entrá en <strong>Servicios</strong>.</li>
+          <li>Tocá <strong>Pagar un servicio</strong>.</li>
+          <li>Buscá <strong>Federación Patronal</strong> o <strong>Seguros Rivadavia</strong>.</li>
+          <li>Ingresá tu DNI o CUIT.</li>
+          <li>Elegí la cuota, tocá <strong>Pagar</strong> y seleccioná el medio de pago.</li>
+        </ol>
+      </details>
+      <div class="sub-h">Todos los medios, por aseguradora</div>
       <a class="co" href="https://www.fedpat.com.ar/institucional/medios-de-pago/" target="_blank" rel="noopener"><span class="name">Federación Patronal</span><span class="chev">›</span></a>
       <a class="co" href="https://appsc.provinciaseguros.com.ar/PSClientes/clienteFinal" target="_blank" rel="noopener"><span class="name">Provincia Seguros</span><span class="chev">›</span></a>
       <a class="co" href="https://www.segurosrivadavia.com/medios-de-pago" target="_blank" rel="noopener"><span class="name">Seguros Rivadavia</span><span class="chev">›</span></a>
