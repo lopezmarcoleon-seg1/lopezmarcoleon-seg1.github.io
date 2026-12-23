@@ -114,8 +114,8 @@
       '<h2>' + esc(p.ramo) + '</h2><div class="bien">' + esc(p.bien) + '</div><div class="vig">Vigencia: ' + esc(p.vigencia) + '</div>' +
       (p.pdf ? '<a class="btn" href="' + esc(p.pdf) + '" target="_blank">Ver póliza (PDF)</a>'
              : p.whatsappCia
-               ? '<a class="btn alt" href="' + esc(p.whatsappCia) + '" target="_blank">Pedila al WhatsApp de ' + esc(p.ciaNombre) + ' (24 hs)</a>' +
-                 '<a class="link" style="display:block;text-align:center" href="' + esc(p.whatsapp) + '" target="_blank">O pedila por WhatsApp</a>'
+               ? '<a class="btn alt" href="' + esc(p.whatsappCia) + '" target="_blank">Pedir por WhatsApp a ' + esc(p.ciaNombre) + ' (24 hs)</a>' +
+                 '<a class="link" style="display:block;text-align:center" href="' + esc(p.whatsapp) + '" target="_blank">Pedir por WhatsApp al productor</a>'
                : '<a class="btn alt" href="' + esc(p.whatsapp) + '" target="_blank">Pedir el PDF por WhatsApp</a>') +
       '</div>').join('') : '<div class="card"><p>No hay pólizas vigentes con ese DNI.</p></div>';
   }
